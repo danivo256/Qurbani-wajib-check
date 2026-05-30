@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurbani Wajib Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        .question {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        select, button {
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Kya Aap Par Qurbani Wajib Hai?</h2>
+    <p>Neeche diye gaye sawalat ke jawabat dein taake pata chal sake ke aap par Qurbani wajib hai ya nahi.</p>
+
+    <div class="question">
+        <label for="q1">1. Kya aap musalman, aaqil (sane) aur baaligh (adult) hain?</label><br>
+        <select id="q1">
+            <option value="no">Nahi</option>
+            <option value="yes">Haan</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="q2">2. Kya aap muqeem hain (yani aap musafir nahi hain aur apne shehar/gaon mein hain)?</label><br>
+        <select id="q2">
+            <option value="no">Nahi</option>
+            <option value="yes">Haan</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="q3">3. Kya Qurbani ke dino mein aap ke paas zaroorat-e-asliya (basic needs) aur qarz ke ilawa itna maal/paisa hai jo Nisab (sade bawan tola chandi ki qeemat) ko pohanchta ho?</label><br>
+        <select id="q3">
+            <option value="no">Nahi</option>
+            <option value="yes">Haan</option>
+        </select>
+    </div>
+
+    <button onclick="checkQurbani()">Result Check Karein</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkQurbani() {
+        var q1 = document.getElementById('q1').value;
+        var q2 = document.getElementById('q2').value;
+        var q3 = document.getElementById('q3').value;
+        var resultDiv = document.getElementById('result');
+
+        if (q1 === 'yes' && q2 === 'yes' && q3 === 'yes') {
+            resultDiv.style.color = "green";
+            resultDiv.innerHTML = "Jee haan, in jawabat ki roshni mein aap par Qurbani karna <strong>Wajib</strong> hai.";
+        } else {
+            resultDiv.style.color = "red";
+            resultDiv.innerHTML = "Nahi, in jawabat ki roshni mein aap par filhaal Qurbani <strong>Wajib nahi</strong> hai.";
+        }
+    }
+</script>
+
+</body>
+</html>
